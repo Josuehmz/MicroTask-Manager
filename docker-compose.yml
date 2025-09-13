@@ -1,0 +1,130 @@
+services:
+  # PostgreSQL Database (datos relacionales - usuarios, tareas)
+  postgres:
+    image: postgres:15-alpine
+    container_name: microtask_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: microtask_db
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: admin123
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - microtask-network
+
+  # MongoDB Database (logs y auditoría)
+  mongodb:
+    image: mongo:6.0
+    container_name: microtask_mongodb
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: admin123
+      MONGO_INITDB_DATABASE: microtask_logs
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+    networks:
+      - microtask-network
+
+  # Redis for caching and session management
+  redis:
+    image: redis:7-alpine
+    container_name: microtask_redis
+    ports:
+      - "6379:6379"
+    networks:
+      - microtask-network
+
+  # API Gateway
+  api-gateway:
+    build:
+      context: ./api-gateway
+      dockerfile: Dockerfile
+    container_name: microtask_api_gateway
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=development
+      - AUTH_SERVICE_URL=http://auth-service:3001
+      - TASKS_SERVICE_URL=http://tasks-service:3002
+      - USERS_SERVICE_URL=http://users-service:3003
+    depends_on:
+      - auth-service
+      - tasks-service
+      - users-service
+    networks:
+      - microtask-network
+
+  # Authentication Service
+  auth-service:
+    build:
+      context: ./auth-service
+      dockerfile: Dockerfile
+    container_name: microtask_auth_service
+    ports:
+      - "3001:3001"
+    environment:
+      - NODE_ENV=development
+      - DATABASE_URL=postgresql://admin:admin123@postgres:5432/microtask_db
+      - MONGODB_URL=mongodb://admin:admin123@mongodb:27017/microtask_logs?authSource=admin
+      - REDIS_URL=redis://redis:6379
+      - JWT_SECRET=microtask_jwt_secret_key_2024
+      - JWT_EXPIRATION=24h
+    depends_on:
+      - postgres
+      - mongodb
+      - redis
+    networks:
+      - microtask-network
+
+  # Tasks Service
+  tasks-service:
+    build:
+      context: ./tasks-service
+      dockerfile: Dockerfile
+    container_name: microtask_tasks_service
+    ports:
+      - "3002:3002"
+    environment:
+      - NODE_ENV=development
+      - DATABASE_URL=postgresql://admin:admin123@postgres:5432/microtask_db
+      - MONGODB_URL=mongodb://admin:admin123@mongodb:27017/microtask_logs?authSource=admin
+      - AUTH_SERVICE_URL=http://auth-service:3001
+    depends_on:
+      - postgres
+      - mongodb
+      - auth-service
+    networks:
+      - microtask-network
+
+  # Users Service
+  users-service:
+    build:
+      context: ./users-service
+      dockerfile: Dockerfile
+    container_name: microtask_users_service
+    ports:
+      - "3003:3003"
+    environment:
+      - NODE_ENV=development
+      - DATABASE_URL=postgresql://admin:admin123@postgres:5432/microtask_db
+      - MONGODB_URL=mongodb://admin:admin123@mongodb:27017/microtask_logs?authSource=admin
+      - AUTH_SERVICE_URL=http://auth-service:3001
+    depends_on:
+      - postgres
+      - mongodb
+      - auth-service
+    networks:
+      - microtask-network
+
+volumes:
+  postgres_data:
+  mongodb_data:
+
+networks:
+  microtask-network:
+    driver: bridge

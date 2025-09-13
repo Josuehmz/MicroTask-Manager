@@ -1,0 +1,299 @@
+# ===================================
+# MicroTask Manager - .gitignore
+# ===================================
+
+# ===================================
+# Node.js & npm
+# ===================================
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+.pnpm-debug.log*
+
+# Runtime data
+pids
+*.pid
+*.seed
+*.pid.lock
+
+# Coverage directory used by tools like istanbul
+coverage
+*.lcov
+
+# nyc test coverage
+.nyc_output
+
+# Grunt intermediate storage
+.grunt
+
+# Bower dependency directory
+bower_components
+
+# node-waf configuration
+.lock-wscript
+
+# Compiled binary addons
+build/Release
+
+# Dependency directories
+jspm_packages/
+
+# Optional npm cache directory
+.npm
+
+# Optional eslint cache
+.eslintcache
+
+# Output of 'npm pack'
+*.tgz
+
+# Yarn Integrity file
+.yarn-integrity
+
+# ===================================
+# Environment Variables & Configuration
+# ===================================
+.env
+.env.local
+.env.development
+.env.test
+.env.production
+.env.staging
+
+# ===================================
+# Build & Distribution
+# ===================================
+dist/
+build/
+out/
+.next/
+.nuxt/
+.vuepress/dist/
+.serverless/
+
+# NestJS specific
+dist
+node_modules
+.env
+.env.test
+.vscode
+.idea
+
+# ===================================
+# Logs
+# ===================================
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+.pnpm-debug.log*
+
+# ===================================
+# Docker
+# ===================================
+# Docker Compose override file
+docker-compose.override.yml
+docker-compose.local.yml
+
+# Docker volumes data (if mounted locally)
+data/
+postgres_data/
+mongodb_data/
+redis_data/
+
+# ===================================
+# Database
+# ===================================
+*.sqlite
+*.sqlite3
+*.db
+*.db3
+
+# ===================================
+# OS Generated Files
+# ===================================
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+*.stackdump
+[Dd]esktop.ini
+$RECYCLE.BIN/
+*.cab
+*.msi
+*.msix
+*.msm
+*.msp
+*.lnk
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon
+._*
+.DocumentRevisions-V100
+.fseventsd
+.Spotlight-V100
+.TemporaryItems
+.Trashes
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+.AppleDB
+.AppleDesktop
+Network Trash Folder
+Temporary Items
+.apdisk
+
+# Linux
+*~
+.fuse_hidden*
+.directory
+.Trash-*
+.nfs*
+
+# ===================================
+# IDEs & Editors
+# ===================================
+# Visual Studio Code
+.vscode/
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+!.vscode/*.code-snippets
+.history/
+*.vsix
+
+# IntelliJ IDEA
+.idea/
+*.iws
+*.iml
+*.ipr
+out/
+
+# WebStorm
+.idea/
+
+# Sublime Text
+*.tmlanguage.cache
+*.tmPreferences.cache
+*.stTheme.cache
+*.sublime-workspace
+*.sublime-project
+
+# Vim
+[._]*.s[a-v][a-z]
+!*.svg
+[._]*.sw[a-p]
+[._]s[a-rt-v][a-z]
+[._]ss[a-gi-z]
+[._]sw[a-p]
+Session.vim
+Sessionx.vim
+.netrwhist
+*~
+tags
+[._]*.un~
+
+# Emacs
+*~
+\#*\#
+/.emacs.desktop
+/.emacs.desktop.lock
+*.elc
+auto-save-list
+tramp
+.\#*
+
+# ===================================
+# Testing
+# ===================================
+# Jest
+coverage/
+.jest/
+junit.xml
+
+# E2E tests
+test-results/
+playwright-report/
+playwright/.cache/
+
+# ===================================
+# Temporary Files
+# ===================================
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+
+# ===================================
+# Package Managers
+# ===================================
+# Yarn
+.yarn/cache
+.yarn/unplugged
+.yarn/build-state.yml
+.yarn/install-state.gz
+.pnp.*
+
+# ===================================
+# TypeScript
+# ===================================
+*.tsbuildinfo
+.tscache/
+
+# ===================================
+# Miscellaneous
+# ===================================
+# Backup files
+*.bak
+*.backup
+
+# Archive files (usually shouldn't be in repo)
+*.zip
+*.tar.gz
+*.rar
+*.7z
+
+# Certificate files (security sensitive)
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+
+# ===================================
+# Project Specific
+# ===================================
+# Uploads (if you have file upload functionality)
+uploads/
+public/uploads/
+
+# Generated API documentation
+docs/api/
+
+# Monitoring and metrics
+metrics/
+monitoring/
+
+# ===================================
+# Kubernetes & Deployment
+# ===================================
+# Helm charts generated files
+charts/*/charts/
+charts/*/requirements.lock
+
+# Kubernetes sensitive files
+kubeconfig
+*.kubeconfig
+
+# ===================================
+# END
+# ===================================
